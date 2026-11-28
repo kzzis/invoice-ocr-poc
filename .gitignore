@@ -1,12 +1,22 @@
+# Secrets (keys are passed by environment variables; never commit them)
 .env
-.venv/
-__pycache__/
-samples/*.json
-samples/*.review.html
+.env.*
+
+# Real invoices used for testing
+samples/private/
+
+# .NET
 bin/
 obj/
 .nuget/
+
+# Node
+node_modules/
+invoice-web/dist/
+
+# Leftover from the removed Python version (delete the folder when you can)
+.venv/
+
+# Editor / OS / tools
 .DS_Store
-__pycache__/
-*.pyc
 .claude/
