@@ -84,7 +84,15 @@ export function Preview({ file, pageInfo, boxes, activeId, showAll, zoom, onBoxC
     let loaded: PDFDocumentProxy | null = null;
     (async () => {
       const data = new Uint8Array(await file.arrayBuffer());
-      const d = await pdfjsLib.getDocument({ data }).promise;
+      const d = await pdfjsLib.getDocument({
+        data,
+        // Draw glyphs as vector paths. The browser's FontFace loader rejects some embedded
+        // CFF/CID fonts (e.g. Hiragino subsets), which leaves the text blank.
+        disableFontFace: true,
+        // CMaps for CJK fonts that use predefined encodings.
+        cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",
+        cMapPacked: true,
+      }).promise;
       if (cancelled) {
         void d.destroy();
         return;
